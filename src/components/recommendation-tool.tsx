@@ -62,9 +62,9 @@ export default function RecommendationTool() {
   }
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-      <div className="lg:sticky lg:top-24 h-full">
-        <Card className="h-full shadow-lg flex flex-col">
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="lg:sticky lg:top-24 h-fit">
+        <Card className="shadow-lg flex flex-col">
           <CardHeader>
               <CardTitle>Cung cấp sở thích của bạn</CardTitle>
               <CardDescription>Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.</CardDescription>
@@ -80,7 +80,7 @@ export default function RecommendationTool() {
                       <FormControl className="flex-1">
                         <Textarea
                           placeholder="Nhập thể loại phim và thể loại nhạc của bạn"
-                          className="min-h-[150px] resize-none h-full"
+                          className="min-h-[150px] resize-none"
                           {...field}
                         />
                       </FormControl>
