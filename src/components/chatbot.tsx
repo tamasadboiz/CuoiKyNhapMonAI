@@ -17,7 +17,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { Bot, Send, User } from "lucide-react";
+import { Bot, Send, User, X } from "lucide-react";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { cn } from "@/lib/utils";
 import { CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
@@ -30,9 +30,10 @@ const formSchema = z.object({
 type ChatbotProps = {
   messages: ChatMessage[];
   setMessages: React.Dispatch<React.SetStateAction<ChatMessage[]>>;
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export default function Chatbot({ messages, setMessages }: ChatbotProps) {
+export default function Chatbot({ messages, setMessages, setIsOpen }: ChatbotProps) {
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -87,7 +88,7 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
 
   return (
     <>
-      <CardHeader className="border-b">
+      <CardHeader className="border-b relative">
         <CardTitle className="flex items-center gap-2">
             <Avatar className="h-8 w-8">
                 <AvatarFallback className="bg-primary text-primary-foreground">
@@ -96,6 +97,15 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
             </Avatar>
             <span>Trợ lý FilmDan</span>
         </CardTitle>
+        <Button
+            variant="ghost"
+            size="icon"
+            className="absolute top-2 right-2 z-10 rounded-full h-7 w-7"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close chatbot"
+          >
+            <X className="h-4 w-4" />
+        </Button>
       </CardHeader>
       <CardContent className="flex-1 p-0 overflow-hidden">
         <ScrollArea className="h-full" ref={scrollAreaRef}>

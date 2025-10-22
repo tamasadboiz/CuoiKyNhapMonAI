@@ -62,25 +62,25 @@ export default function RecommendationTool() {
   }
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-start">
+    <div className="grid lg:grid-cols-2 gap-8 items-stretch">
       <div className="lg:sticky lg:top-24">
-        <Card className="h-full shadow-lg">
+        <Card className="h-full shadow-lg flex flex-col">
           <CardHeader>
               <CardTitle>Cung cấp sở thích của bạn</CardTitle>
               <CardDescription>Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-1 flex flex-col">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex-1 flex flex-col">
                 <FormField
                   control={form.control}
                   name="userHistory"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
+                    <FormItem className="flex-1 flex flex-col">
+                      <FormControl className="flex-1">
                         <Textarea
                           placeholder="Nhập thể loại phim và thể loại nhạc của bạn"
-                          className="min-h-[150px] resize-none"
+                          className="min-h-[150px] resize-none h-full"
                           {...field}
                         />
                       </FormControl>
@@ -107,38 +107,40 @@ export default function RecommendationTool() {
       </div>
       
       <div className="min-h-[400px]">
-          {isLoading && (
-            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6 min-h-[400px] shadow-lg">
-                <Sparkles className="h-10 w-10 mb-4 text-primary" />
-                <p className="font-semibold text-lg">AI của chúng tôi đang suy nghĩ...</p>
-                <p>Đang tuyển chọn danh sách hoàn hảo cho bạn.</p>
-            </Card>
-          )}
-          {!isLoading && !recommendations && (
-            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground p-6 min-h-[400px] border-2 border-dashed shadow-sm">
-                <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-4 border shadow-inner">
-                  <Bot className="h-12 w-12 text-muted-foreground/80" />
+          <Card className="h-full shadow-lg">
+              {isLoading && (
+                <div className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6">
+                    <Sparkles className="h-10 w-10 mb-4 text-primary" />
+                    <p className="font-semibold text-lg">AI của chúng tôi đang suy nghĩ...</p>
+                    <p>Đang tuyển chọn danh sách hoàn hảo cho bạn.</p>
                 </div>
-                <p className="font-headline text-xl font-medium">Đề xuất của bạn sẽ xuất hiện ở đây</p>
-                <p className="text-sm max-w-xs mx-auto mt-2 text-muted-foreground/80">Điền vào sở thích của bạn để bắt đầu!</p>
-            </Card>
-          )}
-          {recommendations?.recommendations && (
-            <Card className="shadow-lg">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-3 text-primary">
-                        <Sparkles className="h-7 w-7"/> 
-                        <span className="font-headline text-3xl">Dành cho bạn</span>
-                    </CardTitle>
-                    <CardDescription>Dưới đây là một số đề xuất được cá nhân hóa dựa trên sở thích của bạn.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <article className="prose prose-sm dark:prose-invert max-w-full text-foreground">
-                        <ReactMarkdown>{recommendations.recommendations}</ReactMarkdown>
-                    </article>
-                </CardContent>
-            </Card>
-          )}
+              )}
+              {!isLoading && !recommendations && (
+                <div className="flex h-full flex-col items-center justify-center text-center text-muted-foreground p-6 border-2 border-dashed border-muted/30 rounded-lg">
+                    <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-4 border shadow-inner">
+                      <Bot className="h-12 w-12 text-muted-foreground/80" />
+                    </div>
+                    <p className="font-headline text-xl font-medium">Đề xuất của bạn sẽ xuất hiện ở đây</p>
+                    <p className="text-sm max-w-xs mx-auto mt-2 text-muted-foreground/80">Điền vào sở thích của bạn để bắt đầu!</p>
+                </div>
+              )}
+              {recommendations?.recommendations && (
+                <>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-3 text-primary">
+                            <Sparkles className="h-7 w-7"/> 
+                            <span className="font-headline text-3xl">Dành cho bạn</span>
+                        </CardTitle>
+                        <CardDescription>Dưới đây là một số đề xuất được cá nhân hóa dựa trên sở thích của bạn.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <article className="prose prose-sm dark:prose-invert max-w-full text-foreground">
+                            <ReactMarkdown>{recommendations.recommendations}</ReactMarkdown>
+                        </article>
+                    </CardContent>
+                </>
+              )}
+          </Card>
       </div>
     </div>
   );

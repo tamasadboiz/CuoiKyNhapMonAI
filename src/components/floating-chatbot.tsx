@@ -54,16 +54,7 @@ export default function FloatingChatbot() {
               className="fixed bottom-6 right-6 z-50 w-[calc(100vw-2rem)] max-w-md"
             >
               <Card className="h-[70vh] shadow-xl flex flex-col relative">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="absolute top-2 right-2 z-10 rounded-full"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close chatbot"
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-                <Chatbot messages={messages} setMessages={setMessages} />
+                <Chatbot messages={messages} setMessages={setMessages} setIsOpen={setIsOpen} />
               </Card>
             </motion.div>
           </>
