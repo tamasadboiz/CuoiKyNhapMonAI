@@ -23,10 +23,12 @@ export type PersonalizedRecommendationInput = z.infer<
 >;
 
 const PersonalizedRecommendationOutputSchema = z.object({
-  recommendations:
-    z.string().describe(
-      'A list of movie and music recommendations tailored to the user viewing and listening history.'
-    ),
+  movieRecommendations: z
+    .string()
+    .describe('A paragraph of movie recommendations tailored to the user history.'),
+  musicRecommendations: z
+    .string()
+    .describe('A paragraph of music recommendations tailored to the user history.'),
 });
 export type PersonalizedRecommendationOutput = z.infer<
   typeof PersonalizedRecommendationOutputSchema
@@ -42,7 +44,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedRecommendationPrompt',
   input: {schema: PersonalizedRecommendationInputSchema},
   output: {schema: PersonalizedRecommendationOutputSchema},
-  prompt: `Dựa trên lịch sử người dùng sau đây, hãy trả lời bằng tiếng Việt:\n\n{{userHistory}}\n\nĐề xuất phim và nhạc mà người dùng có thể thích. Trả về các tiêu đề cụ thể khi có thể và cũng có thể bao gồm các thể loại chung chung.`,
+  prompt: `Dựa trên lịch sử người dùng sau đây, hãy trả lời bằng tiếng Việt:\n\n{{{userHistory}}}\n\nĐề xuất phim và nhạc mà người dùng có thể thích. Trả về các tiêu đề cụ thể khi có thể và cũng có thể bao gồm các thể loại chung chung. Cung cấp các đề xuất phim trong một đoạn văn và các đề xuất âm nhạc trong một đoạn văn riêng biệt.`,
 });
 
 const personalizedRecommendationFlow = ai.defineFlow(
