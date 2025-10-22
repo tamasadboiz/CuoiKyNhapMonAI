@@ -48,9 +48,9 @@ const prompt = ai.definePrompt({
   Hãy cung cấp một câu trả lời chi tiết, có cấu trúc tốt. Luôn luôn tuân thủ nghiêm ngặt các quy tắc định dạng sau cho MỌI câu trả lời:
   - Luôn cung cấp 7 đề xuất cho mỗi thể loại (phim và nhạc).
   - Luôn tách các đề xuất phim và nhạc thành các phần riêng biệt.
-  - Bắt đầu mỗi phần bằng một tiêu đề Markdown cấp 3 (###).
+  - Bắt đầu mỗi phần bằng một tiêu đề Markdown cấp 3 (###) trên một dòng riêng.
   - Thêm biểu tượng 🎬 trước tiêu đề phim và 🎵 trước tiêu đề nhạc.
-  - Sử dụng danh sách được đánh số cho mỗi đề xuất.
+  - Sử dụng danh sách được đánh số cho mỗi đề xuất. Mỗi mục trong danh sách phải nằm trên một dòng riêng.
   - In đậm tên phim hoặc bài hát/nghệ sĩ.
 
   Ví dụ về định dạng mong muốn:
