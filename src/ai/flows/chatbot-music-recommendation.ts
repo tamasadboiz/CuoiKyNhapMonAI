@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
 
   Truy vấn của người dùng: {{{query}}}
 
-  Hãy cung cấp một câu trả lời chi tiết, có cấu trúc tốt. Sử dụng định dạng Markdown để làm cho câu trả lời dễ đọc.
+  Hãy cung cấp một câu trả lời chi tiết, có cấu trúc tốt. Luôn luôn tuân thủ nghiêm ngặt các quy tắc định dạng sau cho MỌI câu trả lời:
   - Luôn cung cấp 7 đề xuất cho mỗi thể loại (phim và nhạc).
   - Luôn tách các đề xuất phim và nhạc thành các phần riêng biệt.
   - Bắt đầu mỗi phần bằng một tiêu đề Markdown cấp 3 (###).
@@ -55,7 +55,7 @@ const prompt = ai.definePrompt({
   2.  **Tên Nghệ Sĩ/Bài Hát 2** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
   ... (và tiếp tục cho đến 7)
 
-  Hãy đảm bảo câu trả lời của bạn tuân thủ chính xác định dạng này.
+  Hãy đảm bảo câu trả lời của bạn luôn luôn tuân thủ chính xác định dạng này.
   `,
 });
 

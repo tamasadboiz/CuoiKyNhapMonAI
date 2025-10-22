@@ -106,9 +106,9 @@ export default function RecommendationTool() {
         </Card>
       </div>
       
-      <div className="space-y-6">
+      <div className="min-h-[400px]">
           {isLoading && (
-            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6 min-h-[300px] shadow-lg">
+            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6 min-h-[400px] shadow-lg">
                 <Sparkles className="h-10 w-10 mb-4 text-primary" />
                 <p className="font-semibold text-lg">AI của chúng tôi đang suy nghĩ...</p>
                 <p>Đang tuyển chọn danh sách hoàn hảo cho bạn.</p>
