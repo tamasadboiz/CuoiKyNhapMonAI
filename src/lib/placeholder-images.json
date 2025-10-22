@@ -1,3 +1,118 @@
 {
-  "placeholderImages": []
+  "media": [
+    {
+      "id": "m1",
+      "title": "Cosmic Odyssey",
+      "type": "Movie",
+      "genre": "Sci-Fi",
+      "year": 2023,
+      "imageUrl": "https://picsum.photos/seed/m1/400/600",
+      "imageHint": "space movie"
+    },
+    {
+      "id": "s1",
+      "title": "Midnight Bloom",
+      "type": "Music",
+      "artist": "The Vesperas",
+      "genre": "Indie",
+      "year": 2024,
+      "imageUrl": "https://picsum.photos/seed/s1/400/400",
+      "imageHint": "album cover"
+    },
+    {
+      "id": "m2",
+      "title": "Echoes of the Past",
+      "type": "Movie",
+      "genre": "Drama",
+      "year": 2022,
+      "imageUrl": "https://picsum.photos/seed/m2/400/600",
+      "imageHint": "vintage portrait"
+    },
+    {
+      "id": "s2",
+      "title": "Neon Dreams",
+      "type": "Music",
+      "artist": "DJ Lazer",
+      "genre": "Electronic",
+      "year": 2023,
+      "imageUrl": "https://picsum.photos/seed/s2/400/400",
+      "imageHint": "city nightlife"
+    },
+    {
+      "id": "m3",
+      "title": "The Last Stand",
+      "type": "Movie",
+      "genre": "Action",
+      "year": 2024,
+      "imageUrl": "https://picsum.photos/seed/m3/400/600",
+      "imageHint": "action hero"
+    },
+    {
+      "id": "s3",
+      "title": "Acoustic Journeys",
+      "type": "Music",
+      "artist": "Elara",
+      "genre": "Acoustic",
+      "year": 2022,
+      "imageUrl": "https://picsum.photos/seed/s3/400/400",
+      "imageHint": "guitar nature"
+    },
+    {
+      "id": "m4",
+      "title": "Giggles & Guffaws",
+      "type": "Movie",
+      "genre": "Comedy",
+      "year": 2023,
+      "imageUrl": "https://picsum.photos/seed/m4/400/600",
+      "imageHint": "funny face"
+    },
+    {
+      "id": "s4",
+      "title": "Rhythm of the Streets",
+      "type": "Music",
+      "artist": "Urban Flow",
+      "genre": "Hip-Hop",
+      "year": 2024,
+      "imageUrl": "https://picsum.photos/seed/s4/400/400",
+      "imageHint": "graffiti art"
+    },
+    {
+      "id": "m5",
+      "title": "The Crimson Kiss",
+      "type": "Movie",
+      "genre": "Horror",
+      "year": 2022,
+      "imageUrl": "https://picsum.photos/seed/m5/400/600",
+      "imageHint": "scary dark"
+    },
+    {
+      "id": "s5",
+      "title": "Classical Heart",
+      "type": "Music",
+      "artist": "The Orchestra",
+      "genre": "Classical",
+      "year": 2023,
+      "imageUrl": "https://picsum.photos/seed/s5/400/400",
+      "imageHint": "violin instrument"
+    },
+    {
+      "id": "m6",
+      "title": "Love in Bloom",
+      "type": "Movie",
+      "genre": "Romance",
+      "year": 2024,
+      "imageUrl": "https://picsum.photos/seed/m6/400/600",
+      "imageHint": "couple love"
+    },
+    {
+      "id": "s6",
+      "title": "Country Roads",
+      "type": "Music",
+      "artist": "Dusty Boots",
+      "genre": "Country",
+      "year": 2022,
+      "imageUrl": "https://picsum.photos/seed/s6/400/400",
+      "imageHint": "western landscape"
+    }
+  ]
 }
