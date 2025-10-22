@@ -21,9 +21,9 @@ export default function MediaCard({ item }: MediaCardProps) {
         />
         <div className="absolute top-2 right-2">
             {item.type === 'Movie' ? (
-                <Badge variant="secondary" className="gap-1 pl-1.5"><Clapperboard className="h-3 w-3" /> Movie</Badge>
+                <Badge variant="secondary" className="gap-1 pl-1.5"><Clapperboard className="h-3 w-3" /> Phim</Badge>
             ) : (
-                <Badge variant="secondary" className="gap-1 pl-1.5"><Music className="h-3 w-3" /> Music</Badge>
+                <Badge variant="secondary" className="gap-1 pl-1.5"><Music className="h-3 w-3" /> Nhạc</Badge>
             )}
         </div>
       </CardContent>

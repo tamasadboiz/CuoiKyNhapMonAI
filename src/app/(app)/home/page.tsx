@@ -47,13 +47,13 @@ export default function HomePage({
       <div className="space-y-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <h1 className="font-headline text-3xl md:text-4xl text-primary">
-            Filtered Results
+            Kết quả đã lọc
           </h1>
           <div className="flex flex-wrap gap-2">
-            {query && <Badge variant="secondary">Query: {query}</Badge>}
-            {type && <Badge variant="secondary">Type: {type}</Badge>}
-            {genre && <Badge variant="secondary">Genre: {genre}</Badge>}
-            {year && <Badge variant="secondary">Year: {year}</Badge>}
+            {query && <Badge variant="secondary">Truy vấn: {query}</Badge>}
+            {type && <Badge variant="secondary">Loại: {type}</Badge>}
+            {genre && <Badge variant="secondary">Thể loại: {genre}</Badge>}
+            {year && <Badge variant="secondary">Năm: {year}</Badge>}
           </div>
         </div>
         {media.length > 0 ? (
@@ -64,8 +64,8 @@ export default function HomePage({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center h-[40vh]">
-            <h3 className="font-headline text-xl font-medium text-muted-foreground">No Results Found</h3>
-            <p className="text-muted-foreground/80 mt-2">Try adjusting your search or filters.</p>
+            <h3 className="font-headline text-xl font-medium text-muted-foreground">Không tìm thấy kết quả</h3>
+            <p className="text-muted-foreground/80 mt-2">Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc của bạn.</p>
           </div>
         )}
       </div>
@@ -80,8 +80,8 @@ export default function HomePage({
   return (
     <div className="space-y-12">
       <HeroSection item={featuredItem} />
-      <MediaCarousel title="Popular Movies" items={movies} viewAllHref="/home?type=Movie" />
-      <MediaCarousel title="New Music" items={music} viewAllHref="/home?type=Music" />
+      <MediaCarousel title="Phim phổ biến" items={movies} viewAllHref="/home?type=Movie" />
+      <MediaCarousel title="Nhạc mới" items={music} viewAllHref="/home?type=Music" />
     </div>
   );
 }

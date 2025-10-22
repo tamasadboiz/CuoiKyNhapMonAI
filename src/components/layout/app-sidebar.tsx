@@ -61,7 +61,7 @@ export default function AppSidebar() {
               onClick={(e) => { e.preventDefault(); router.push('/home'); }}
             >
               <Home />
-              Home
+              Trang chủ
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
@@ -71,7 +71,7 @@ export default function AppSidebar() {
                onClick={(e) => { e.preventDefault(); router.push('/recommendations'); }}
             >
               <Lightbulb />
-              AI Recommendations
+              Đề xuất AI
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -80,34 +80,34 @@ export default function AppSidebar() {
 
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center justify-between">
-            <div className="flex items-center gap-2"><Filter/> Filters</div>
+            <div className="flex items-center gap-2"><Filter/> Bộ lọc</div>
             {hasFilters && (
                 <Button variant="ghost" size="sm" onClick={clearFilters} className="h-auto px-2 py-1">
-                    <X className="w-3 h-3 mr-1"/> Clear
+                    <X className="w-3 h-3 mr-1"/> Xóa
                 </Button>
             )}
           </SidebarGroupLabel>
           <div className="space-y-3 p-2">
             <div>
-              <label className="text-sm font-medium text-muted-foreground">Type</label>
+              <label className="text-sm font-medium text-muted-foreground">Loại</label>
               <Select
                 onValueChange={value => handleFilterChange('type', value)}
                 value={searchParams.get('type') || ''}
               >
-                <SelectTrigger><SelectValue placeholder="All Types" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder="Tất cả các loại" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Movie"><Clapperboard className="inline-block mr-2 h-4 w-4" />Movie</SelectItem>
-                  <SelectItem value="Music"><Music className="inline-block mr-2 h-4 w-4" />Music</SelectItem>
+                  <SelectItem value="Movie"><Clapperboard className="inline-block mr-2 h-4 w-4" />Phim</SelectItem>
+                  <SelectItem value="Music"><Music className="inline-block mr-2 h-4 w-4" />Nhạc</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium text-muted-foreground">Genre</label>
+              <label className="text-sm font-medium text-muted-foreground">Thể loại</label>
               <Select
                 onValueChange={value => handleFilterChange('genre', value)}
                 value={searchParams.get('genre') || ''}
               >
-                <SelectTrigger><SelectValue placeholder="All Genres" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder="Tất cả các thể loại" /></SelectTrigger>
                 <SelectContent>
                   {genres.map(genre => (
                     <SelectItem key={genre} value={genre}>
@@ -118,12 +118,12 @@ export default function AppSidebar() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium text-muted-foreground">Year</label>
+              <label className="text-sm font-medium text-muted-foreground">Năm</label>
               <Select
                 onValueChange={value => handleFilterChange('year', value)}
                 value={searchParams.get('year') || ''}
               >
-                <SelectTrigger><SelectValue placeholder="All Years" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder="Tất cả các năm" /></SelectTrigger>
                 <SelectContent>
                   {years.map(year => (
                     <SelectItem key={year} value={String(year)}>

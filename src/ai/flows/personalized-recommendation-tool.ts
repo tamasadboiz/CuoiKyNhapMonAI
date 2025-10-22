@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedRecommendationPrompt',
   input: {schema: PersonalizedRecommendationInputSchema},
   output: {schema: PersonalizedRecommendationOutputSchema},
-  prompt: `Based on the following user history:\n\n{{userHistory}}\n\nRecommend movies and music the user might enjoy. Return specific titles when possible, and feel free to include general genres as well.`,
+  prompt: `Dựa trên lịch sử người dùng sau đây, hãy trả lời bằng tiếng Việt:\n\n{{userHistory}}\n\nĐề xuất phim và nhạc mà người dùng có thể thích. Trả về các tiêu đề cụ thể khi có thể và cũng có thể bao gồm các thể loại chung chung.`,
 });
 
 const personalizedRecommendationFlow = ai.defineFlow(

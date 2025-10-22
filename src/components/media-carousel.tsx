@@ -23,7 +23,7 @@ export default function MediaCarousel({ title, items, viewAllHref }: MediaCarous
         <h2 className="font-headline text-2xl md:text-3xl text-primary">{title}</h2>
         {viewAllHref && (
           <Link href={viewAllHref} className="flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-            View All <ArrowRight className="h-4 w-4" />
+            Xem tất cả <ArrowRight className="h-4 w-4" />
           </Link>
         )}
       </div>

@@ -22,7 +22,7 @@ export default function HeroSection({ item }: HeroSectionProps) {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
       <div className="absolute bottom-0 left-0 p-6 sm:p-8 md:p-12 text-white">
-        <Badge variant="secondary" className="mb-2 md:mb-4">{item.type}</Badge>
+        <Badge variant="secondary" className="mb-2 md:mb-4">{item.type === 'Movie' ? 'Phim' : 'Nhạc'}</Badge>
         <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-2 md:mb-4 drop-shadow-lg">
           {item.title}
         </h1>
@@ -32,7 +32,7 @@ export default function HeroSection({ item }: HeroSectionProps) {
         <Link href={`/home?query=${encodeURIComponent(item.title)}`}>
           <Button size="lg">
             <PlayCircle className="mr-2" />
-            Learn More
+            Tìm hiểu thêm
           </Button>
         </Link>
       </div>

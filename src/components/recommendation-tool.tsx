@@ -24,8 +24,8 @@ import { ArrowRight, Bot, Sparkles } from 'lucide-react';
 const formSchema = z.object({
   userHistory: z
     .string()
-    .min(10, 'Please provide a bit more information about your tastes.')
-    .max(500, 'Input is too long. Please keep it under 500 characters.'),
+    .min(10, 'Vui lòng cung cấp thêm một chút thông tin về sở thích của bạn.')
+    .max(500, 'Thông tin nhập vào quá dài. Vui lòng giữ dưới 500 ký tự.'),
 });
 
 export default function RecommendationTool() {
@@ -50,12 +50,12 @@ export default function RecommendationTool() {
       const result = await getPersonalizedRecommendations(values);
       setRecommendations(result.recommendations);
     } catch (error) {
-      console.error('Recommendation engine error:', error);
+      console.error('Lỗi công cụ đề xuất:', error);
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: 'Lỗi',
         description:
-          'Could not get recommendations. Please try again later.',
+          'Không thể nhận đề xuất. Vui lòng thử lại sau.',
       });
     } finally {
       setIsLoading(false);
@@ -73,16 +73,16 @@ export default function RecommendationTool() {
                 name="userHistory"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-lg">Your Tastes</FormLabel>
+                    <FormLabel className="text-lg">Sở thích của bạn</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., 'I love 80s action movies like Die Hard, sci-fi from Christopher Nolan, and indie music from artists like Tame Impala and Phoebe Bridgers.'"
+                        placeholder="ví dụ: 'Tôi thích các bộ phim hành động thập niên 80 như Die Hard, khoa học viễn tưởng của Christopher Nolan, và nhạc indie từ các nghệ sĩ như Tame Impala và Phoebe Bridgers.'"
                         className="min-h-[150px]"
                         {...field}
                       />
                     </FormControl>
                     <FormDescription>
-                      The more details you provide, the better the recommendations will be.
+                      Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -90,10 +90,10 @@ export default function RecommendationTool() {
               />
               <Button type="submit" disabled={isSubmitting || isLoading} className="w-full">
                 {isLoading ? (
-                  'Generating...'
+                  'Đang tạo...'
                 ) : (
                   <>
-                    Get Recommendations <ArrowRight className="ml-2 h-4 w-4" />
+                    Nhận đề xuất <ArrowRight className="ml-2 h-4 w-4" />
                   </>
                 )}
               </Button>
@@ -106,19 +106,19 @@ export default function RecommendationTool() {
           {isLoading && (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground animate-pulse">
                 <Sparkles className="h-10 w-10 mb-4" />
-                <p className="font-semibold">Our AI is thinking...</p>
-                <p>Curating the perfect list for you.</p>
+                <p className="font-semibold">AI của chúng tôi đang suy nghĩ...</p>
+                <p>Đang tuyển chọn danh sách hoàn hảo cho bạn.</p>
             </div>
           )}
           {!isLoading && !recommendations && (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground">
                 <Bot className="h-10 w-10 mb-4" />
-                <p className="font-semibold">Your recommendations will appear here.</p>
+                <p className="font-semibold">Đề xuất của bạn sẽ xuất hiện ở đây.</p>
             </div>
           )}
           {recommendations && (
             <div>
-              <h3 className="font-headline text-xl mb-4 text-primary flex items-center gap-2"><Sparkles className="h-5 w-5"/> Here's what we found for you:</h3>
+              <h3 className="font-headline text-xl mb-4 text-primary flex items-center gap-2"><Sparkles className="h-5 w-5"/> Đây là những gì chúng tôi tìm thấy cho bạn:</h3>
               <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
                 {recommendations}
               </div>

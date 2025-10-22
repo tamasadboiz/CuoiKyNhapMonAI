@@ -48,7 +48,7 @@ export default function AppHeader() {
         <Input
           value={text}
           onChange={e => setText(e.target.value)}
-          placeholder="Search for movies or music..."
+          placeholder="Tìm kiếm phim hoặc nhạc..."
           className="w-full rounded-full bg-muted pl-10"
         />
       </div>

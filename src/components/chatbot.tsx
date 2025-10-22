@@ -31,7 +31,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { cn } from "@/lib/utils";
 
 const formSchema = z.object({
-  query: z.string().min(1, "Message cannot be empty"),
+  query: z.string().min(1, "Tin nhắn không được để trống"),
 });
 
 export default function Chatbot() {
@@ -73,7 +73,7 @@ export default function Chatbot() {
     } catch (error) {
       const errorMessage: ChatMessage = {
         role: "bot",
-        message: "Sorry, I'm having trouble connecting. Please try again later.",
+        message: "Xin lỗi, tôi đang gặp sự cố kết nối. Vui lòng thử lại sau.",
       };
       setMessages(prev => [...prev, errorMessage]);
       console.error("Chatbot error:", error);
@@ -88,7 +88,7 @@ export default function Chatbot() {
         <Button
           variant="primary"
           className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-lg"
-          aria-label="Open chatbot"
+          aria-label="Mở chatbot"
         >
           <MessageCircle className="h-8 w-8" />
         </Button>
@@ -96,19 +96,19 @@ export default function Chatbot() {
       <SheetContent className="flex flex-col p-0">
         <SheetHeader className="p-6 pb-4">
           <SheetTitle className="font-headline text-2xl flex items-center gap-2">
-            <Bot /> FilmVerse Assistant
+            <Bot /> Trợ lý FilmVerse
           </SheetTitle>
           <SheetDescription>
-            Ask me for movie or music recommendations!
+            Hãy hỏi tôi để nhận đề xuất phim hoặc nhạc!
           </SheetDescription>
         </SheetHeader>
         <ScrollArea className="flex-1 px-6" ref={scrollAreaRef}>
           <div className="space-y-6 pr-4">
             {messages.length === 0 && (
                 <div className="text-center text-muted-foreground p-8">
-                    <p>Try asking something like:</p>
-                    <p className="font-semibold mt-2">&quot;Recommend a sci-fi movie from the 90s&quot;</p>
-                    <p className="font-semibold">&quot;What's some good indie music to study to?&quot;</p>
+                    <p>Hãy thử hỏi điều gì đó như:</p>
+                    <p className="font-semibold mt-2">&quot;Đề xuất một bộ phim khoa học viễn tưởng từ những năm 90&quot;</p>
+                    <p className="font-semibold">&quot;Nhạc indie nào hay để học bài?&quot;</p>
                 </div>
             )}
             {messages.map((msg, index) => (
@@ -173,7 +173,7 @@ export default function Chatbot() {
                   <FormItem className="flex-1">
                     <FormControl>
                       <Input
-                        placeholder="Ask for a recommendation..."
+                        placeholder="Hỏi để nhận đề xuất..."
                         {...field}
                         autoComplete="off"
                         disabled={isSubmitting}
@@ -185,7 +185,7 @@ export default function Chatbot() {
               />
               <Button type="submit" size="icon" disabled={isSubmitting}>
                 <Send className="h-4 w-4" />
-                <span className="sr-only">Send</span>
+                <span className="sr-only">Gửi</span>
               </Button>
             </form>
           </Form>

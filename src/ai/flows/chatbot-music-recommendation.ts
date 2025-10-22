@@ -29,12 +29,13 @@ const prompt = ai.definePrompt({
   name: 'chatbotMusicRecommendationPrompt',
   input: {schema: ChatbotMusicRecommendationInputSchema},
   output: {schema: ChatbotMusicRecommendationOutputSchema},
-  prompt: `You are a chatbot designed to provide movie and music recommendations based on user queries.
+  prompt: `Bạn là một chatbot được thiết kế để cung cấp các đề xuất phim và nhạc dựa trên truy vấn của người dùng bằng tiếng Việt.
 
-  User Query: {{{query}}}
+  Truy vấn của người dùng: {{{query}}}
 
-  Provide a recommendation based on the user's query. Use RAG (Retrieval-Augmented Generation) from an ipynb notebook to provide the best recommendation possible.
-  Be concise and helpful. Use language that is familiar to the user.`, 
+  Cung cấp một đề xuất dựa trên truy vấn của người dùng. Sử dụng RAG (Retrieval-Augmented Generation) từ một sổ tay ipynb để cung cấp đề xuất tốt nhất có thể.
+  Hãy súc tích và hữu ích. Sử dụng ngôn ngữ quen thuộc với người dùng.
+  `,
 });
 
 const chatbotMusicRecommendationFlow = ai.defineFlow(
