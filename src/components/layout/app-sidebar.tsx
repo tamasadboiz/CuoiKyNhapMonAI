@@ -50,7 +50,7 @@ export default function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <h2 className="font-headline text-2xl text-primary pl-2">FilmVerse</h2>
+        <h2 className="font-headline text-2xl text-primary pl-2">FilmDan</h2>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>

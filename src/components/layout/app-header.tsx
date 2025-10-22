@@ -39,7 +39,7 @@ export default function AppHeader() {
       <div className="flex items-center gap-2">
         <SidebarTrigger className="md:hidden" />
         <h1 className="hidden font-headline text-2xl text-primary md:block">
-          FilmVerse
+          FilmDan
         </h1>
       </div>
 

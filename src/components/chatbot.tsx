@@ -81,7 +81,9 @@ export default function Chatbot() {
           <div className="space-y-6 pr-4">
             {messages.length === 0 && (
                 <div className="text-center text-muted-foreground p-8 flex flex-col justify-center items-center h-full">
-                    <Bot className="h-10 w-10 mb-4" />
+                    <div className="mb-4 h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Bot className="h-12 w-12 text-primary" />
+                    </div>
                     <p>Hãy thử hỏi điều gì đó như:</p>
                     <p className="font-semibold mt-2">&quot;Đề xuất một bộ phim khoa học viễn tưởng từ những năm 90&quot;</p>
                     <p className="font-semibold">&quot;Nhạc indie nào hay để học bài?&quot;</p>
