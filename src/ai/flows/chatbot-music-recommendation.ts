@@ -37,8 +37,10 @@ const prompt = ai.definePrompt({
   - Luôn cung cấp 7 đề xuất cho mỗi thể loại (phim và nhạc).
   - Luôn tách các đề xuất phim và nhạc thành các phần riêng biệt.
   - Bắt đầu mỗi phần bằng một tiêu đề Markdown cấp 3 (###) trên một dòng riêng.
+  - Luôn thêm hai ký tự xuống dòng (\n\n) sau mỗi tiêu đề.
   - Thêm biểu tượng 🎬 trước tiêu đề phim và 🎵 trước tiêu đề nhạc.
-  - Sử dụng danh sách được đánh số cho mỗi đề xuất. Mỗi mục trong danh sách phải nằm trên một dòng riêng.
+  - Sử dụng danh sách được đánh số cho mỗi đề xuất. Mỗi mục trong danh sách phải nằm trên một dòng riêng và bắt đầu bằng một số, theo sau là dấu chấm và dấu cách.
+  - Luôn thêm hai ký tự xuống dòng (\n\n) giữa các mục danh sách.
   - In đậm tên phim hoặc bài hát/nghệ sĩ.
 
   Ví dụ về định dạng mong muốn:
@@ -46,21 +48,35 @@ const prompt = ai.definePrompt({
   Dựa trên sở thích của bạn, đây là một số gợi ý phù hợp:
 
   ### 🎬 Đề xuất Phim
+
   1.  **Tên Phim 1** - Mô tả ngắn gọn về bộ phim.
+
   2.  **Tên Phim 2** - Mô tả ngắn gọn về bộ phim.
+
   3.  **Tên Phim 3** - Mô tả ngắn gọn về bộ phim.
+
   4.  **Tên Phim 4** - Mô tả ngắn gọn về bộ phim.
+
   5.  **Tên Phim 5** - Mô tả ngắn gọn về bộ phim.
+
   6.  **Tên Phim 6** - Mô tả ngắn gọn về bộ phim.
+
   7.  **Tên Phim 7** - Mô tả ngắn gọn về bộ phim.
 
   ### 🎵 Đề xuất Nhạc
+
   1.  **Tên Nghệ Sĩ/Bài Hát 1** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
+
   2.  **Tên Nghệ Sĩ/Bài Hát 2** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
+
   3.  **Tên Nghệ Sĩ/Bài Hát 3** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
+
   4.  **Tên Nghệ Sĩ/Bài Hát 4** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
+
   5.  **Tên Nghệ Sĩ/Bài Hát 5** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
+
   6.  **Tên Nghệ Sĩ/Bài Hát 6** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
+
   7.  **Tên Nghệ Sĩ/Bài Hát 7** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
 
   Hãy đảm bảo câu trả lời của bạn luôn luôn tuân thủ chính xác định dạng này.

@@ -64,7 +64,7 @@ export default function RecommendationTool() {
   return (
     <div className="grid lg:grid-cols-2 gap-8 items-start">
       <div className="lg:sticky lg:top-24 h-fit">
-        <Card className="shadow-lg flex flex-col">
+        <Card className="shadow-lg flex flex-col h-full">
           <CardHeader>
               <CardTitle>Cung cấp sở thích của bạn</CardTitle>
               <CardDescription>Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.</CardDescription>
