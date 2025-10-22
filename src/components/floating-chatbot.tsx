@@ -27,7 +27,7 @@ export default function FloatingChatbot() {
                 onClick={() => setIsOpen(true)}
                 aria-label="Open chatbot"
               >
-                <Bot className="h-8 w-8" />
+                <Bot className="h-10 w-10" />
               </Button>
             </motion.div>
           )}
