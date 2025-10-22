@@ -46,12 +46,18 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
   const { isSubmitting } = useFormState({ control: form.control });
 
   useEffect(() => {
-    if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTo({
-        top: scrollAreaRef.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
+    // We need to use a setTimeout to allow the DOM to update before we scroll
+    setTimeout(() => {
+      if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+          viewport.scrollTo({
+            top: viewport.scrollHeight,
+            behavior: "smooth",
+          });
+        }
+      }
+    }, 100);
   }, [messages]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -91,9 +97,9 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
             <span>Trợ lý FilmDan</span>
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex-1 p-6 flex flex-col">
-        <ScrollArea className="flex-1 pr-4 -mr-4" ref={scrollAreaRef}>
-          <div className="space-y-6 pr-4">
+      <CardContent className="flex-1 p-0 overflow-hidden">
+        <ScrollArea className="h-full" ref={scrollAreaRef}>
+          <div className="space-y-6 p-6">
             {messages.length === 0 && (
                 <div className="text-center text-muted-foreground p-8 flex flex-col justify-center items-center h-full">
                     <div className="mb-4 h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center">
@@ -112,7 +118,7 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
                 )}
               >
                 {msg.role === "bot" && (
-                  <Avatar className="h-8 w-8">
+                  <Avatar className="h-8 w-8 shrink-0">
                     <AvatarFallback className="bg-primary text-primary-foreground">
                       <Bot className="h-5 w-5" />
                     </AvatarFallback>
@@ -123,17 +129,12 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
                     "max-w-md rounded-lg p-3 text-sm",
                     msg.role === "user"
                       ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground"
+                      : "bg-muted"
                   )}
                 >
                   {msg.role === 'bot' ? (
-                     <article className="prose prose-sm dark:prose-invert max-w-full">
-                        <ReactMarkdown
-                          components={{
-                            h3: ({node, ...props}) => <h3 className="text-base font-semibold" {...props} />,
-                            p: ({node, ...props}) => <p className="text-muted-foreground" {...props} />,
-                          }}
-                        >
+                     <article className="prose prose-sm dark:prose-invert max-w-full text-foreground">
+                        <ReactMarkdown>
                           {msg.message}
                         </ReactMarkdown>
                       </article>
@@ -142,7 +143,7 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
                   )}
                 </div>
                  {msg.role === "user" && (
-                  <Avatar className="h-8 w-8">
+                  <Avatar className="h-8 w-8 shrink-0">
                     <AvatarFallback>
                       <User className="h-5 w-5" />
                     </AvatarFallback>
@@ -152,7 +153,7 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
             ))}
             {isLoading && (
               <div className="flex items-start gap-3">
-                <Avatar className="h-8 w-8">
+                <Avatar className="h-8 w-8 shrink-0">
                   <AvatarFallback className="bg-primary text-primary-foreground">
                     <Bot className="h-5 w-5" />
                   </AvatarFallback>
@@ -183,6 +184,12 @@ export default function Chatbot({ messages, setMessages }: ChatbotProps) {
                       {...field}
                       autoComplete="off"
                       disabled={isSubmitting}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          form.handleSubmit(onSubmit)();
+                        }
+                      }}
                     />
                   </FormControl>
                   <FormMessage />

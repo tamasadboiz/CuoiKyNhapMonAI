@@ -23,12 +23,9 @@ export type PersonalizedRecommendationInput = z.infer<
 >;
 
 const PersonalizedRecommendationOutputSchema = z.object({
-  movieRecommendations: z
+  recommendations: z
     .string()
-    .describe('A paragraph of movie recommendations tailored to the user history.'),
-  musicRecommendations: z
-    .string()
-    .describe('A paragraph of music recommendations tailored to the user history.'),
+    .describe('A markdown formatted string with movie and music recommendations tailored to the user history.'),
 });
 export type PersonalizedRecommendationOutput = z.infer<
   typeof PersonalizedRecommendationOutputSchema
@@ -44,7 +41,24 @@ const prompt = ai.definePrompt({
   name: 'personalizedRecommendationPrompt',
   input: {schema: PersonalizedRecommendationInputSchema},
   output: {schema: PersonalizedRecommendationOutputSchema},
-  prompt: `Dựa trên lịch sử người dùng sau đây, hãy trả lời bằng tiếng Việt:\n\n{{{userHistory}}}\n\nĐề xuất phim và nhạc mà người dùng có thể thích. Trả về các tiêu đề cụ thể khi có thể và cũng có thể bao gồm các thể loại chung chung. Cung cấp các đề xuất phim trong một đoạn văn và các đề xuất âm nhạc trong một đoạn văn riêng biệt.`,
+  prompt: `Dựa trên lịch sử của người dùng, hãy tạo đề xuất phim và nhạc bằng tiếng Việt.
+
+  Lịch sử người dùng: {{{userHistory}}}
+
+  Hãy cung cấp một câu trả lời chi tiết, có cấu trúc tốt. Sử dụng định dạng Markdown để làm cho câu trả lời dễ đọc, bao gồm tiêu đề, danh sách được đánh số và văn bản in đậm.
+
+  Luôn tách các đề xuất phim và nhạc thành các phần riêng biệt. Ngay cả khi chỉ có một loại đề xuất, hãy tuân theo cấu trúc này.
+
+  Ví dụ về định dạng mong muốn:
+
+  ### Đề xuất Phim
+  1.  **Tên Phim 1** - Mô tả ngắn gọn về bộ phim và lý do nó được đề xuất.
+  2.  **Tên Phim 2** - Mô tả ngắn gọn về bộ phim và lý do nó được đề xuất.
+
+  ### Đề xuất Nhạc
+  1.  **Tên Bài Hát/Nghệ Sĩ 1** - Mô tả ngắn gọn và lý do nó được đề xuất.
+  2.  **Tên Bài Hát/Nghệ Sĩ 2** - Mô tả ngắn gọn và lý do nó được đề xuất.
+  `,
 });
 
 const personalizedRecommendationFlow = ai.defineFlow(

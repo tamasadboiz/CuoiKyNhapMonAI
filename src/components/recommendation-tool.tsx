@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { getPersonalizedRecommendations, PersonalizedRecommendationOutput } from '@/ai/flows/personalized-recommendation-tool';
 import { useToast } from '@/hooks/use-toast';
+import ReactMarkdown from 'react-markdown';
 
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -17,8 +18,7 @@ import {
   FormItem,
   FormMessage,
 } from '@/components/ui/form';
-import { ArrowRight, Bot, Clapperboard, Music, Sparkles } from 'lucide-react';
-import { Separator } from './ui/separator';
+import { ArrowRight, Bot, Sparkles } from 'lucide-react';
 
 const formSchema = z.object({
   userHistory: z
@@ -63,7 +63,7 @@ export default function RecommendationTool() {
 
   return (
     <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <Card className="h-full sticky top-24">
+      <Card className="h-full sticky top-24 shadow-lg">
         <CardHeader>
             <CardTitle>Cung cấp sở thích của bạn</CardTitle>
             <CardDescription>Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.</CardDescription>
@@ -107,56 +107,36 @@ export default function RecommendationTool() {
       <div className="space-y-6">
         <div className="sticky top-24">
           {isLoading && (
-            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6 min-h-[300px]">
-                <Sparkles className="h-10 w-10 mb-4" />
+            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6 min-h-[300px] shadow-lg">
+                <Sparkles className="h-10 w-10 mb-4 text-primary" />
                 <p className="font-semibold text-lg">AI của chúng tôi đang suy nghĩ...</p>
                 <p>Đang tuyển chọn danh sách hoàn hảo cho bạn.</p>
             </Card>
           )}
           {!isLoading && !recommendations && (
-            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground p-6 min-h-[400px]">
-                <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-4 border shadow-sm">
+            <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground p-6 min-h-[400px] border-2 border-dashed shadow-sm">
+                <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-4 border shadow-inner">
                   <Bot className="h-12 w-12 text-muted-foreground/80" />
                 </div>
                 <p className="font-headline text-xl font-medium">Đề xuất của bạn sẽ xuất hiện ở đây</p>
                 <p className="text-sm max-w-xs mx-auto mt-2 text-muted-foreground/80">Điền vào sở thích của bạn để bắt đầu!</p>
             </Card>
           )}
-          {recommendations && (
-            <div className="space-y-6">
-                <div className="flex items-center gap-3 text-primary">
-                    <Sparkles className="h-7 w-7"/> 
-                    <h2 className="font-headline text-3xl">Dành cho bạn</h2>
-                </div>
-
-                {recommendations.movieRecommendations && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                        <Clapperboard className="h-6 w-6 text-primary"/>
-                        <span>Đề xuất phim</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-foreground/80 leading-relaxed">{recommendations.movieRecommendations}</p>
-                    </CardContent>
-                  </Card>
-                )}
-                
-                {recommendations.musicRecommendations && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                        <Music className="h-6 w-6 text-primary"/>
-                        <span>Đề xuất nhạc</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-foreground/80 leading-relaxed">{recommendations.musicRecommendations}</p>
-                    </CardContent>
-                  </Card>
-                )}
-            </div>
+          {recommendations?.recommendations && (
+            <Card className="shadow-lg">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-primary">
+                        <Sparkles className="h-7 w-7"/> 
+                        <span className="font-headline text-3xl">Dành cho bạn</span>
+                    </CardTitle>
+                    <CardDescription>Dưới đây là một số đề xuất được cá nhân hóa dựa trên sở thích của bạn.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <article className="prose prose-sm dark:prose-invert max-w-full text-foreground">
+                        <ReactMarkdown>{recommendations.recommendations}</ReactMarkdown>
+                    </article>
+                </CardContent>
+            </Card>
           )}
         </div>
       </div>
