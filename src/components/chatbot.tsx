@@ -21,13 +21,18 @@ import { Bot, Send, User } from "lucide-react";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { cn } from "@/lib/utils";
 import { CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
+import ReactMarkdown from 'react-markdown';
 
 const formSchema = z.object({
   query: z.string().min(1, "Tin nhắn không được để trống"),
 });
 
-export default function Chatbot() {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+type ChatbotProps = {
+  messages: ChatMessage[];
+  setMessages: React.Dispatch<React.SetStateAction<ChatMessage[]>>;
+}
+
+export default function Chatbot({ messages, setMessages }: ChatbotProps) {
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -121,7 +126,20 @@ export default function Chatbot() {
                       : "bg-muted text-muted-foreground"
                   )}
                 >
-                  <p className="whitespace-pre-wrap">{msg.message}</p>
+                  {msg.role === 'bot' ? (
+                     <article className="prose prose-sm dark:prose-invert max-w-full">
+                        <ReactMarkdown
+                          components={{
+                            h3: ({node, ...props}) => <h3 className="text-base font-semibold" {...props} />,
+                            p: ({node, ...props}) => <p className="text-muted-foreground" {...props} />,
+                          }}
+                        >
+                          {msg.message}
+                        </ReactMarkdown>
+                      </article>
+                  ) : (
+                    <p className="whitespace-pre-wrap">{msg.message}</p>
+                  )}
                 </div>
                  {msg.role === "user" && (
                   <Avatar className="h-8 w-8">

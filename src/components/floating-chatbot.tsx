@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import Chatbot from "@/components/chatbot";
 import { Card } from "@/components/ui/card";
 import { AnimatePresence, motion } from "framer-motion";
+import type { ChatMessage } from "@/types";
 
 export default function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
 
   return (
     <>
@@ -61,7 +63,7 @@ export default function FloatingChatbot() {
                 >
                   <X className="h-5 w-5" />
                 </Button>
-                <Chatbot />
+                <Chatbot messages={messages} setMessages={setMessages} />
               </Card>
             </motion.div>
           </>
