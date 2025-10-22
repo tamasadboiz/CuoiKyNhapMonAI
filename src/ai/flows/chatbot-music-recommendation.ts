@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
   Truy vấn của người dùng: {{{query}}}
 
   Hãy cung cấp một câu trả lời chi tiết, có cấu trúc tốt. Sử dụng định dạng Markdown để làm cho câu trả lời dễ đọc.
-  - Luôn cung cấp 10 đề xuất cho mỗi thể loại (phim và nhạc).
+  - Luôn cung cấp 7 đề xuất cho mỗi thể loại (phim và nhạc).
   - Luôn tách các đề xuất phim và nhạc thành các phần riêng biệt.
   - Bắt đầu mỗi phần bằng một tiêu đề Markdown cấp 3 (###).
   - Thêm biểu tượng 🎬 trước tiêu đề phim và 🎵 trước tiêu đề nhạc.
@@ -48,12 +48,12 @@ const prompt = ai.definePrompt({
   ### 🎬 Đề xuất Phim
   1.  **Tên Phim 1** - Mô tả ngắn gọn về bộ phim.
   2.  **Tên Phim 2** - Mô tả ngắn gọn về bộ phim.
-  ... (và tiếp tục cho đến 10)
+  ... (và tiếp tục cho đến 7)
 
   ### 🎵 Đề xuất Nhạc
   1.  **Tên Nghệ Sĩ/Bài Hát 1** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
   2.  **Tên Nghệ Sĩ/Bài Hát 2** - Mô tả ngắn gọn về nghệ sĩ/bài hát.
-  ... (và tiếp tục cho đến 10)
+  ... (và tiếp tục cho đến 7)
 
   Hãy đảm bảo câu trả lời của bạn tuân thủ chính xác định dạng này.
   `,

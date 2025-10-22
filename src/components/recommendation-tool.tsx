@@ -63,49 +63,50 @@ export default function RecommendationTool() {
 
   return (
     <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <Card className="h-full sticky top-24 shadow-lg">
-        <CardHeader>
-            <CardTitle>Cung cấp sở thích của bạn</CardTitle>
-            <CardDescription>Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="userHistory"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <Textarea
-                        placeholder="ví dụ: 'Tôi thích các bộ phim hành động thập niên 80 như Die Hard, khoa học viễn tưởng của Christopher Nolan, và nhạc indie từ các nghệ sĩ như Tame Impala và Phoebe Bridgers.'"
-                        className="min-h-[150px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" disabled={isSubmitting || isLoading} className="w-full">
-                {isLoading ? (
-                  <>
-                  <Sparkles className="mr-2 h-4 w-4 animate-spin" />
-                  Đang tạo...
-                  </>
-                ) : (
-                  <>
-                    Nhận đề xuất <ArrowRight className="ml-2 h-4 w-4" />
-                  </>
-                )}
-              </Button>
-            </form>
-          </Form>
-        </CardContent>
-      </Card>
+      <div className="lg:sticky lg:top-24">
+        <Card className="h-full shadow-lg">
+          <CardHeader>
+              <CardTitle>Cung cấp sở thích của bạn</CardTitle>
+              <CardDescription>Bạn càng cung cấp nhiều chi tiết, đề xuất sẽ càng tốt hơn.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="userHistory"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Nhập thể loại phim và thể loại nhạc của bạn"
+                          className="min-h-[150px] resize-none"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" disabled={isSubmitting || isLoading} className="w-full">
+                  {isLoading ? (
+                    <>
+                    <Sparkles className="mr-2 h-4 w-4 animate-spin" />
+                    Đang tạo...
+                    </>
+                  ) : (
+                    <>
+                      Nhận đề xuất <ArrowRight className="ml-2 h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      </div>
       
       <div className="space-y-6">
-        <div className="sticky top-24">
           {isLoading && (
             <Card className="flex h-full flex-col items-center justify-center text-center text-muted-foreground animate-pulse p-6 min-h-[300px] shadow-lg">
                 <Sparkles className="h-10 w-10 mb-4 text-primary" />
@@ -138,7 +139,6 @@ export default function RecommendationTool() {
                 </CardContent>
             </Card>
           )}
-        </div>
       </div>
     </div>
   );
