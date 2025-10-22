@@ -36,15 +36,23 @@ export default function FloatingChatbot() {
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            transition={{ duration: 0.3 }}
-            className="fixed bottom-6 right-6 z-50 w-[calc(100vw-2rem)] max-w-md"
-          >
-            <Card className="h-[70vh] shadow-xl flex flex-col relative">
-               <Button
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 bg-black/50"
+              onClick={() => setIsOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 50 }}
+              transition={{ duration: 0.3 }}
+              className="fixed bottom-6 right-6 z-50 w-[calc(100vw-2rem)] max-w-md"
+            >
+              <Card className="h-[70vh] shadow-xl flex flex-col relative">
+                <Button
                   variant="ghost"
                   size="icon"
                   className="absolute top-2 right-2 z-10 rounded-full"
@@ -53,9 +61,10 @@ export default function FloatingChatbot() {
                 >
                   <X className="h-5 w-5" />
                 </Button>
-              <Chatbot />
-            </Card>
-          </motion.div>
+                <Chatbot />
+              </Card>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

@@ -35,7 +35,13 @@ const prompt = ai.definePrompt({
 
   Cung cấp một đề xuất chi tiết, dài khoảng 3-4 câu, dựa trên truy vấn của người dùng. Sử dụng RAG (Retrieval-Augmented Generation) từ một sổ tay ipynb để cung cấp đề xuất tốt nhất có thể.
   Hãy súc tích và hữu ích. Sử dụng ngôn ngữ quen thuộc với người dùng.
-  Nếu có thể, hãy tách các đề xuất phim và nhạc thành các đoạn riêng biệt.
+  Nếu có thể, hãy tách các đề xuất phim và nhạc thành các đoạn riêng biệt. Luôn sử dụng định dạng sau, ngay cả khi chỉ có một loại đề xuất:
+
+Đề xuất phim:
+[Nội dung đề xuất phim ở đây]
+
+Đề xuất nhạc:
+[Nội dung đề xuất nhạc ở đây]
   `,
 });
 
