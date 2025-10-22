@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Home, Lightbulb, Clapperboard, Music, Filter, X, Bot } from 'lucide-react';
+import { Home, Lightbulb, Clapperboard, Music, Filter, X } from 'lucide-react';
 import {
   Sidebar,
   SidebarHeader,
@@ -72,16 +72,6 @@ export default function AppSidebar() {
             >
               <Lightbulb />
               Đề xuất AI
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-           <SidebarMenuItem>
-            <SidebarMenuButton
-              href="/chatbot"
-              isActive={pathname === '/chatbot'}
-               onClick={(e) => { e.preventDefault(); router.push('/chatbot'); }}
-            >
-              <Bot />
-              Chatbot
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

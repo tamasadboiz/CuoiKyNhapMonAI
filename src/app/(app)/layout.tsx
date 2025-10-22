@@ -1,6 +1,7 @@
 import AppHeader from "@/components/layout/app-header";
 import AppSidebar from "@/components/layout/app-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import FloatingChatbot from "@/components/floating-chatbot";
 
 export default function AppLayout({
   children,
@@ -17,6 +18,7 @@ export default function AppLayout({
             {children}
           </main>
         </div>
+        <FloatingChatbot />
       </div>
     </SidebarProvider>
   );

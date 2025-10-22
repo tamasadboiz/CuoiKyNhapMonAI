@@ -20,7 +20,7 @@ import {
 import { Bot, Send, User } from "lucide-react";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { cn } from "@/lib/utils";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
+import { CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 
 const formSchema = z.object({
   query: z.string().min(1, "Tin nhắn không được để trống"),
@@ -75,7 +75,17 @@ export default function Chatbot() {
   }
 
   return (
-    <Card className="h-[70vh] flex flex-col">
+    <>
+      <CardHeader className="border-b">
+        <CardTitle className="flex items-center gap-2">
+            <Avatar className="h-8 w-8">
+                <AvatarFallback className="bg-primary text-primary-foreground">
+                    <Bot className="h-5 w-5" />
+                </AvatarFallback>
+            </Avatar>
+            <span>Trợ lý FilmDan</span>
+        </CardTitle>
+      </CardHeader>
       <CardContent className="flex-1 p-6 flex flex-col">
         <ScrollArea className="flex-1 pr-4 -mr-4" ref={scrollAreaRef}>
           <div className="space-y-6 pr-4">
@@ -84,9 +94,8 @@ export default function Chatbot() {
                     <div className="mb-4 h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center">
                       <Bot className="h-12 w-12 text-primary" />
                     </div>
-                    <p>Hãy thử hỏi điều gì đó như:</p>
-                    <p className="font-semibold mt-2">&quot;Đề xuất một bộ phim khoa học viễn tưởng từ những năm 90&quot;</p>
-                    <p className="font-semibold">&quot;Nhạc indie nào hay để học bài?&quot;</p>
+                    <p className="text-lg">Tôi có thể giúp gì cho bạn?</p>
+                    <p className="text-sm mt-2">Hỏi tôi để nhận đề xuất phim hoặc nhạc!</p>
                 </div>
             )}
             {messages.map((msg, index) => (
@@ -169,6 +178,6 @@ export default function Chatbot() {
           </form>
         </Form>
       </CardFooter>
-    </Card>
+    </>
   );
 }
